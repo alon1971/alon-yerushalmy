@@ -304,3 +304,6 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .nlhint{margin:18px 0 0}
 .linkbtn{background:none;border:0;padding:6px 0;min-height:44px;font:inherit;font-size:17px;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 .linkbtn:hover{color:var(--clay)}
+.review{background:var(--greent)}
+.review .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.review h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:.25em}.review p{margin:0}
