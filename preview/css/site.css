@@ -294,3 +294,13 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .backb[hidden]{display:none}
 @media(max-width:600px){.backb{font-size:0;padding:6px 12px}.backb:before{content:"→ חזרה";font-size:15px}}
 .card .btn{border-color:var(--ink);color:var(--ink)}.card .btn:hover{background:var(--ink);color:#fff}
+.letter1 h2{margin-bottom:.6em}.letter1 p{font-size:20px;max-width:none}
+.signrow{display:flex;align-items:center;gap:16px;margin-top:26px}
+.signrow img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.signrow .sign{display:block;margin:0 0 4px}
+.nlband{border-block:1px solid var(--line)}
+.nlband.top{padding-block:clamp(40px,5vw,64px)}
+.nlform{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(8px,1.5vw,16px);min-height:120px}
+.nlhint{margin:18px 0 0}
+.linkbtn{background:none;border:0;padding:6px 0;min-height:44px;font:inherit;font-size:17px;font-weight:700;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.linkbtn:hover{color:var(--clay)}
