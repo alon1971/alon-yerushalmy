@@ -9,8 +9,10 @@
 <meta property="og:description" content="איך בונים סמכות הורית רגועה, בלי צעקות ובלי עונשים, לפי שלבי ההתפתחות של הילד.">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="stylesheet" href="../css/site.css?v=3">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
@@ -19,21 +21,22 @@ ml('account','2864399');
 <!-- End MailerLite Universal -->
 </head>
 <body>
-<header><div class="bar">
-<a class="logo" href="../#home">אלון ירושלמי</a>
-<nav aria-label="ניווט ראשי">
-<a href="../#home">בית</a><a href="../#story">עליי</a><a href="../#services">תחומי ליווי</a><a href="../#articles" aria-current="page">מאמרים</a><a href="../#work">איך עובדים איתי</a><a href="../#contact">דברו איתי</a>
+<header class="top"><div class="bar">
+<a class="logo" href="../#home"><b>אלון ירושלמי</b><span>הדרכת הורים · ליווי אישי</span></a>
+<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">תפריט ☰</button>
+<nav class="main" id="nav" aria-label="ניווט ראשי">
+<a href="../#home">בית</a><a href="../#story">מי אני</a><a href="../#services">במה אני עוזר</a><a href="../#work">איך זה עובד ומחירים</a><a href="../#articles" aria-current="page">מאמרים</a>
+<a class="btn main sm cta" href="../#contact">לשיחת היכרות</a>
 </nav></div></header>
 <main>
-<div class="band hero" style="padding-bottom:clamp(28px,4vw,56px)"><div class="ahead">
-<p style="margin:0 0 14px"><a class="crumb" href="../#articles">→ לכל המאמרים</a></p>
+<div class="band hero" style="padding-bottom:clamp(32px,4vw,56px)"><div class="ahead">
+<a class="crumb" href="../#articles">→ לכל המאמרים</a>
 <span class="tag">סמכות וגבולות</span>
 <h1>מהובלה וחיקוי אל החירות</h1>
-<p class="meta">אלון ירושלמי · 9 דקות קריאה</p>
+<div class="byline"><img src="../img/alon.jpg" alt="" width="52" height="52"><div><b>אלון ירושלמי</b>9 דקות קריאה</div></div>
 </div></div>
-<article class="band"><div class="prose">
-
-    <p>אחד האתגרים הקשים ביותר בתקופה המודרנית הינו היכולת שלנו כהורים לייצר מחד סמכות בריאה, מנווטת, מאפשרת אך ברורה ויציבה וזאת מבלי להרגיש שאנו נוקשים מידי, כועסים מידי, נותנים פקודות ובסופו של דבר מרחיקים מאיתנו את הילדים ופוגעים בחופש שלהם לחשיבה עצמאית.</p>
+<article class="band white" style="padding-top:clamp(40px,5vw,64px)"><div class="prose">
+<p>אחד האתגרים הקשים ביותר בתקופה המודרנית הינו היכולת שלנו כהורים לייצר מחד סמכות בריאה, מנווטת, מאפשרת אך ברורה ויציבה וזאת מבלי להרגיש שאנו נוקשים מידי, כועסים מידי, נותנים פקודות ובסופו של דבר מרחיקים מאיתנו את הילדים ופוגעים בחופש שלהם לחשיבה עצמאית.</p>
     <p>ובכן, דילמה זו היא אכן אמיתית, ופוגשת כל אחד מאיתנו גם – ואולי בעיקר – מתוך האופן בו אנו גדלנו והקשר שהיה לנו עם הורינו. קשר זה שאנו מחזיקים בתוכנו, לרוב באופן לא מודע, יכול להוביל לכמה אפשרויות של פעולה; אך לרוב אנו מתנהלים באופן לא מודע ומתוך תגובות אוטומטיות.</p>
 
     <h2>למה הילד לא מקשיב?</h2>
@@ -81,26 +84,29 @@ ml('account','2864399');
     <p>הילד לא צריך לדעת הכל. הוא צריך לדעת שיש מי שיודע בעבורו.</p>
     <p>סמכות דורשת מידה – איזון, כוונה, הקשבה. הלמידה היא בעצם ביטוי למילה אחרת: ל-מידה, כלומר ללמד את הילד להגיע למידה הנכונה. כשהמידה הנכונה מוצגת לילד, מתרחשת למידה עמוקה המכוונת אותו כיצד לקבל החלטות בהירות ושקולות בבגרות.</p>
     <p>אם נוכל להחזיק את העמדה הזו, גם כשהיא קשה או כשהילד מתנגד, נוכל להעניק לילדינו את המתנה הגדולה ביותר: מבוגר שאפשר לסמוך עליו. וכשהם יגדלו, הם יהיו מבוגרים שסומכים על עצמם.</p>
-</div></article>
-<div class="band news"><div class="wrap two" style="align-items:start">
+</div>
+<aside class="author"><img src="../img/alon.jpg" alt="אלון ירושלמי" width="96" height="96"><div><b>כתב: אלון ירושלמי</b><p>אבא לשלושה, מחנך ומנהל בית ספר ולדורף לשעבר. היום אני מלווה הורים בקריית טבעון ובזום. אם משהו כאן נגע בכם ואתם רוצים לדבר עליו, אני כאן.</p><a class="btn main sm" href="../#contact">לשיחת היכרות, בלי תשלום</a></div></aside>
+</article>
+<div class="band"><div class="more">
+<span class="eyebrow">להמשיך לקרוא</span>
+<h2>עוד מאמרים</h2>
+<a href="מה-אנחנו-באמת-מאחלים-לילדים-שלנו-כשהם-יהיו-גדולים">מה אנחנו באמת מאחלים לילדים שלנו כשהם יהיו גדולים?</a><a href="מנוחה-מול-המסך-איך-עוזרים-לילדים-לנוח-באמת-מבט-מהחינוך-האנתרופוסופי">מנוחה מול המסך? איך עוזרים לילדים לנוח באמת – מבט מהחינוך האנתרופוסופי</a><a href="ריתמוס-וחופש-איך-שומרים-על-סדר-יום-בריא-לילדים-בחופשות-ובזמנים-של-אי-ודאות">ריתמוס וחופש: איך שומרים על סדר יום בריא לילדים בחופשות ובזמנים של אי־ודאות</a>
+</div></div>
+<div class="band sand news"><div class="wrap">
 <div>
-<h2>פעם בשבוע, רעיון אחד קטן לבית</h2>
-<p>מייל קצר כל שבוע, עם תרגיל, סרטון או מאמר. בלי ספאם, ואפשר להסיר את עצמכם בכל רגע.</p>
+<span class="eyebrow">ניוזלטר שבועי</span>
+<h2>רוצים מאמר כזה פעם בשבוע?</h2>
+<p class="dim">מייל אחד בשבוע עם מאמר קצר וכמה עצות מעשיות. אפשר להסיר את עצמכם בכל רגע.</p>
 </div>
 <div class="ml-embedded" data-form="PyCmMa"></div>
 </div></div>
-<div class="band"><div class="more">
-<h2>עוד מאמרים</h2>
-<a href="מה-אנחנו-באמת-מאחלים-לילדים-שלנו-כשהם-יהיו-גדולים">מה אנחנו באמת מאחלים לילדים שלנו כשהם יהיו גדולים? ←</a><a href="מנוחה-מול-המסך-איך-עוזרים-לילדים-לנוח-באמת-מבט-מהחינוך-האנתרופוסופי">מנוחה מול המסך? איך עוזרים לילדים לנוח באמת – מבט מהחינוך האנתרופוסופי ←</a><a href="ריתמוס-וחופש-איך-שומרים-על-סדר-יום-בריא-לילדים-בחופשות-ובזמנים-של-אי-ודאות">ריתמוס וחופש: איך שומרים על סדר יום בריא לילדים בחופשות ובזמנים של אי־ודאות ←</a>
-</div></div>
-<div class="band soft"><div class="wrap">
-<p style="margin:0;font-size:19px"><b>רוצים לדבר על זה?</b><br><span class="dim">שיחה ראשונה קצרה, בלי תשלום.</span></p>
-<a class="btn main" href="../#contact">דברו איתי</a>
-</div></div>
 </main>
-<footer class="band"><div class="wrap">
-<div><b>אלון ירושלמי</b><br>ליווי אישי · הדרכת הורים · קונסטלציה משפחתית<br>קריית טבעון ובזום</div>
-<div>054-454-8078<br><a href="https://wa.me/972544548078">וואטסאפ</a> · <a href="https://www.facebook.com/share/1Guitx8bJc/">פייסבוק</a></div>
+<footer class="band tight"><div class="wrap">
+<div><b class="name">אלון ירושלמי</b>הדרכת הורים · ליווי אישי · קונסטלציה משפחתית<br>קריית טבעון ובזום</div>
+<div><h4>באתר</h4><ul><li><a href="../#story">מי אני</a></li><li><a href="../#services">במה אני עוזר</a></li><li><a href="../#work">איך זה עובד ומחירים</a></li><li><a href="../#articles">מאמרים</a></li></ul></div>
+<div><h4>ליצירת קשר</h4><ul><li><a href="tel:0544548078" dir="ltr">054-454-8078</a></li><li><a href="https://wa.me/972544548078">וואטסאפ</a></li><li><a href="mailto:alon1971@gmail.com">alon1971@gmail.com</a></li><li><a href="https://www.facebook.com/share/1Guitx8bJc/">פייסבוק</a></li></ul></div>
+<div class="copy">© 2026 אלון ירושלמי</div>
 </div></footer>
+<script src="../js/site.js"></script>
 </body>
 </html>
