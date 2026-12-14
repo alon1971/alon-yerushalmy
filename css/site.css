@@ -309,3 +309,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .review h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:.25em}.review p{margin:0}
 .install{grid-column:1/-1}.install .btn{border-color:#c7d0ca;color:#fff}.install .btn:hover{background:#fff;color:var(--green)}
 .install p{color:#c7d0ca;margin:10px 0 0}
+.locked{position:relative;margin-top:-.4em}
+.locked ol{filter:blur(5px);user-select:none;pointer-events:none;opacity:.7;margin:0}
+.lockmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.92) 35%);padding:16px}
+.lockmsg b{font-family:var(--serif);font-weight:500;font-size:24px}
+.lockmsg p{font-size:17px!important;color:var(--soft);margin:4px 0 14px}
