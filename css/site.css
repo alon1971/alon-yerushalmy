@@ -307,3 +307,5 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .review{background:var(--greent)}
 .review .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .review h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:.25em}.review p{margin:0}
+.install{grid-column:1/-1}.install .btn{border-color:#c7d0ca;color:#fff}.install .btn:hover{background:#fff;color:var(--green)}
+.install p{color:#c7d0ca;margin:10px 0 0}
