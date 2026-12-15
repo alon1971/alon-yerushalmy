@@ -37,6 +37,6 @@ const showFab=()=>{
   document.body.appendChild(fab);
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;showFab();});
-if(mobile)setTimeout(showFab,2500);
+setTimeout(showFab,1500);
 window.addEventListener('appinstalled',()=>{fab&&fab.remove();box&&(box.hidden=true);});
 })();
