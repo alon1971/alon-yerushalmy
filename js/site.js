@@ -14,10 +14,13 @@ revealAll();
 const box=document.getElementById('install'),btn=document.getElementById('installBtn'),help=document.getElementById('installHelp');
 const root=document.querySelector('link[rel=manifest]')?.href.replace(/manifest\.webmanifest$/,'');
 if('serviceWorker' in navigator&&root)navigator.serviceWorker.register(root+'sw.js',{scope:root}).catch(()=>{});
-if(!root||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
-const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/android/i.test(ua),mobile=ios||android||matchMedia('(max-width:820px)').matches;
+const IK='a2hs-installed';
+if(/[?&]app=1\b/.test(location.search))localStorage.setItem(IK,'1');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!root||(standalone&&localStorage.getItem(IK)))return;
+const ua=navigator.userAgent,inapp=standalone||/FBAN|FBAV|Instagram|GSA\/|; wv\)/i.test(ua),ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/android/i.test(ua),mobile=ios||android||matchMedia('(max-width:820px)').matches;
 let ev=null;
-const steps=()=>ios?(/crios|fxios/i.test(ua)?'<li>לוחצים על כפתור השיתוף <b>⬆︎</b> בשורת הכתובת</li><li>בוחרים <b>״הוספה למסך הבית״</b></li><li>לוחצים <b>״הוסף״</b></li>':'<li>לוחצים למטה על כפתור השיתוף <b>⬆︎</b> (ריבוע עם חץ)</li><li>גוללים ובוחרים <b>״הוספה למסך הבית״</b></li><li>לוחצים <b>״הוסף״</b> בפינה</li>'):android?'<li>לוחצים על שלוש הנקודות <b>⋮</b> בפינה העליונה</li><li>בוחרים <b>״הוספה למסך הבית״</b> או <b>״התקנת אפליקציה״</b></li><li>מאשרים</li>':'<li>בשורת הכתובת של Chrome או Edge לוחצים על סמל ההתקנה <b>⊕</b></li><li>או בתפריט הדפדפן בוחרים <b>״התקנת האתר״</b></li>';
+const steps=()=>ios?(/crios|fxios/i.test(ua)?'<li>לוחצים על כפתור השיתוף <b>⬆︎</b> בשורת הכתובת</li><li>בוחרים <b>״הוספה למסך הבית״</b></li><li>לוחצים <b>״הוסף״</b></li>':'<li>לוחצים למטה על כפתור השיתוף <b>⬆︎</b> (ריבוע עם חץ)</li><li>גוללים ובוחרים <b>״הוספה למסך הבית״</b></li><li>לוחצים <b>״הוסף״</b> בפינה</li>'):android?(inapp?'<li>לוחצים על שלוש הנקודות <b>⋮</b> למעלה ובוחרים <b>״פתיחה ב־Chrome״</b></li><li>ב־Chrome לוחצים שוב על <b>⋮</b> ובוחרים <b>״הוספה למסך הבית״</b></li><li>מאשרים</li>':'<li>לוחצים על שלוש הנקודות <b>⋮</b> בפינה העליונה</li><li>בוחרים <b>״הוספה למסך הבית״</b> או <b>״התקנת אפליקציה״</b></li><li>מאשרים</li>'):'<li>בשורת הכתובת של Chrome או Edge לוחצים על סמל ההתקנה <b>⊕</b></li><li>או בתפריט הדפדפן בוחרים <b>״התקנת האתר״</b></li>';
 let sheet=null;
 const showSheet=()=>{
   if(!sheet){sheet=document.createElement('div');sheet.className='a2hs-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','הוספה למסך הבית');
@@ -25,7 +28,7 @@ const showSheet=()=>{
     sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.a2hs-x'))sheet.hidden=true;});document.body.appendChild(sheet);}
   sheet.hidden=false;
 };
-const go=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;return;}showSheet();};
+const go=async()=>{if(ev&&!inapp){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;return;}showSheet();};
 if(box){box.hidden=false;btn&&btn.addEventListener('click',go);if(help)help.hidden=true;}
 let fab=null;const KEY='a2hs-hide-until';
 const showFab=()=>{
@@ -38,5 +41,5 @@ const showFab=()=>{
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;showFab();});
 setTimeout(showFab,1500);
-window.addEventListener('appinstalled',()=>{fab&&fab.remove();box&&(box.hidden=true);});
+window.addEventListener('appinstalled',()=>{localStorage.setItem(IK,'1');fab&&fab.remove();box&&(box.hidden=true);});
 })();
