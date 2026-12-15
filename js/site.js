@@ -14,15 +14,29 @@ revealAll();
 const box=document.getElementById('install'),btn=document.getElementById('installBtn'),help=document.getElementById('installHelp');
 const root=document.querySelector('link[rel=manifest]')?.href.replace(/manifest\.webmanifest$/,'');
 if('serviceWorker' in navigator&&root)navigator.serviceWorker.register(root+'sw.js',{scope:root}).catch(()=>{});
-if(!box||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+if(!root||matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/android/i.test(ua),mobile=ios||android||matchMedia('(max-width:820px)').matches;
 let ev=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false;});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-if(ios){box.hidden=false;}
-btn&&btn.addEventListener('click',async()=>{
-  if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;box.hidden=true;return;}
-  help.hidden=false;
-  help.textContent=ios?'באייפון: לוחצים על כפתור השיתוף (ריבוע עם חץ) ואז על ״הוספה למסך הבית״.':'בדפדפן Chrome או Edge: פותחים את תפריט הדפדפן ובוחרים ״התקנת האתר״ או ״הוספה למסך הבית״.';
-});
-window.addEventListener('appinstalled',()=>{box.hidden=true;});
+const steps=()=>ios?(/crios|fxios/i.test(ua)?'<li>לוחצים על כפתור השיתוף <b>⬆︎</b> בשורת הכתובת</li><li>בוחרים <b>״הוספה למסך הבית״</b></li><li>לוחצים <b>״הוסף״</b></li>':'<li>לוחצים למטה על כפתור השיתוף <b>⬆︎</b> (ריבוע עם חץ)</li><li>גוללים ובוחרים <b>״הוספה למסך הבית״</b></li><li>לוחצים <b>״הוסף״</b> בפינה</li>'):android?'<li>לוחצים על שלוש הנקודות <b>⋮</b> בפינה העליונה</li><li>בוחרים <b>״הוספה למסך הבית״</b> או <b>״התקנת אפליקציה״</b></li><li>מאשרים</li>':'<li>בשורת הכתובת של Chrome או Edge לוחצים על סמל ההתקנה <b>⊕</b></li><li>או בתפריט הדפדפן בוחרים <b>״התקנת האתר״</b></li>';
+let sheet=null;
+const showSheet=()=>{
+  if(!sheet){sheet=document.createElement('div');sheet.className='a2hs-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','הוספה למסך הבית');
+    sheet.innerHTML='<div class="a2hs-card"><button type="button" class="a2hs-x" aria-label="סגירה">×</button><img src="'+root+'icons/icon-192.png" alt="" width="56" height="56"><h3>האתר כאפליקציה בטלפון</h3><p>כך תוכלו לפתוח אותו בלחיצה אחת, כמו כל אפליקציה:</p><ol>'+steps()+'</ol></div>';
+    sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.a2hs-x'))sheet.hidden=true;});document.body.appendChild(sheet);}
+  sheet.hidden=false;
+};
+const go=async()=>{if(ev){ev.prompt();await ev.userChoice.catch(()=>{});ev=null;return;}showSheet();};
+if(box){box.hidden=false;btn&&btn.addEventListener('click',go);if(help)help.hidden=true;}
+let fab=null;const KEY='a2hs-hide-until';
+const showFab=()=>{
+  if(fab||Number(localStorage.getItem(KEY)||0)>Date.now())return;
+  fab=document.createElement('div');fab.className='a2hs-fab';
+  fab.innerHTML='<button type="button" class="a2hs-go">📲 להוסיף את האתר למסך הבית</button><button type="button" class="a2hs-close" aria-label="לא עכשיו">×</button>';
+  fab.querySelector('.a2hs-go').addEventListener('click',go);
+  fab.querySelector('.a2hs-close').addEventListener('click',()=>{localStorage.setItem(KEY,String(Date.now()+14*864e5));fab.remove();});
+  document.body.appendChild(fab);
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;showFab();});
+if(mobile)setTimeout(showFab,2500);
+window.addEventListener('appinstalled',()=>{fab&&fab.remove();box&&(box.hidden=true);});
 })();
