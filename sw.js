@@ -1,7 +1,8 @@
 // Network first, so visitors always get the latest content; cached copy only when offline.
 const C='site-v1';
 self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// Also clears caches left by the old SITE123 site on this domain.
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const r=e.request;
   if(r.method!=='GET'||new URL(r.url).origin!==location.origin||r.url.endsWith('.mp4'))return;
