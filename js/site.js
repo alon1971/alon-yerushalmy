@@ -43,3 +43,18 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;showFa
 setTimeout(showFab,1500);
 window.addEventListener('appinstalled',()=>{localStorage.setItem(IK,'1');fab&&fab.remove();box&&(box.hidden=true);});
 })();
+(()=>{
+/* Count newsletter sign-ups in Google Analytics: when a MailerLite form shows its success message, send a sign_up event once */
+let sent=false;
+document.addEventListener('submit',e=>{
+  const box=e.target.closest&&e.target.closest('.ml-form-embedContainer');
+  if(!box||sent)return;
+  let n=0;const t=setInterval(()=>{
+    const ok=box.querySelector('.ml-form-successBody');
+    if(ok&&getComputedStyle(ok).display!=='none'){
+      clearInterval(t);if(sent)return;sent=true;
+      window.gtag&&gtag('event','sign_up',{method:'newsletter'});
+    }else if(++n>60)clearInterval(t);
+  },500);
+},true);
+})();
