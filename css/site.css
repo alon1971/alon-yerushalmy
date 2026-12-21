@@ -329,3 +329,8 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .a2hs-card p{margin:0 0 12px;color:#555}
 .a2hs-card ol{text-align:start;margin:0 auto;padding-inline-start:22px;max-width:380px;line-height:1.9;font-size:17px}
 .a2hs-x{position:absolute;top:10px;inset-inline-end:12px;font-size:26px;background:none;border:0;cursor:pointer;color:#555}
+
+/* Big newsletter sign-up strip at the top of the home page */
+.nlstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;background:var(--green);padding:16px 18px;text-align:center;color:#f4f1ea;font-size:16px}
+.nlstrip .btn{font-size:21px;min-height:60px;padding:14px 34px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media(max-width:520px){.nlstrip .btn{font-size:18px;min-height:54px;padding:12px 20px}.nlstrip span{font-size:15px}}
