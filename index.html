@@ -7,6 +7,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  /* Don't count Alon's own visits or bots: open any page once with ?notrack=1 on each of his devices (?notrack=0 undoes it) */
+  (function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem('ay_notrack','1');if(/[?&]notrack=0/.test(q))localStorage.removeItem('ay_notrack');
+  if(localStorage.getItem('ay_notrack')==='1'||navigator.webdriver||/bot|crawl|spider|facebookexternalhit|headless|lighthouse/i.test(navigator.userAgent))window['ga-disable-G-ST110DZGXC']=true;}catch(e){}})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,7 +156,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 <!-- MailerLite Universal -->
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
@@ -174,6 +177,8 @@ ml('account','2864399');
 <main>
 <!-- ============ HOME ============ -->
 <section class="page" id="p-home">
+
+<div class="nlstrip"><a class="btn main" href="newsletter.html">✉ הרשמה לניוזלטר שבועי – לחצו כאן</a><span>מאמר אחד ועצות מעשיות, כל יום חמישי, בחינם</span></div>
 
 <div class="band hero"><div class="wrap">
 <div>
@@ -548,7 +553,7 @@ ml('account','2864399');
 <div class="copy">© 2026 אלון ירושלמי</div>
 </div></footer>
 
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 <script>
 {
 const ex=[
@@ -566,6 +571,7 @@ chips.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(b)pick
 pick(0);
 
 const arts=[
+{"t": "גבול בשלושה צעדים: איך שמים גבול בלי לצעוק ובלי לוותר?", "m": 3, "c": "מהניוזלטר", "u": "articles/גבול-בשלושה-צעדים"},
 {"t": "הדרכת הורים לגיל הרך: מתי לפנות ואיך נראה הליווי?", "m": 6, "c": "הדרכת הורים", "u": "articles/הדרכת-הורים-לגיל-הרך"},
 {"t": "איך עובדת הדרכת הורים אונליין ומה מנסים בבית בין המפגשים?", "m": 7, "c": "הדרכת הורים", "u": "articles/הדרכת-הורים-אונליין-בזום"},
 {"t": "קונסטלציה משפחתית: מה קורה במפגש ואילו דפוסים בוחנים?", "m": 7, "c": "קונסטלציה משפחתית", "u": "articles/קונסטלציה-משפחתית-מה-קורה-במפגש"},

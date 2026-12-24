@@ -7,6 +7,9 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  /* Don't count Alon's own visits or bots: open any page once with ?notrack=1 on each of his devices (?notrack=0 undoes it) */
+  (function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem('ay_notrack','1');if(/[?&]notrack=0/.test(q))localStorage.removeItem('ay_notrack');
+  if(localStorage.getItem('ay_notrack')==='1'||navigator.webdriver||/bot|crawl|spider|facebookexternalhit|headless|lighthouse/i.test(navigator.userAgent))window['ga-disable-G-ST110DZGXC']=true;}catch(e){}})();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,5 +50,6 @@ ml('account','2864399');
 <div class="ml-embedded" data-form="PyCmMa"></div>
 <p class="small">054-454-8078 · <a href="./">לאתר של אלון</a></p>
 </div>
+<script src="js/site.js?v=5"></script>
 </body>
 </html>
