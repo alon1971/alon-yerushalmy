@@ -221,7 +221,7 @@ $('ask').onsubmit=async ev=>{ev.preventDefault();const q=$('q').value.trim();
  lastQ=q+(age&&!inQ.length?' (גיל '+age+')':'');const label=inQ.length?', גיל '+inQ.join(' ו-'):age?', גיל '+age:'';
  $('live').replaceChildren();$('live').hidden=true;$('live').dataset.risk='';talk();$('go').disabled=true;say('כותבים תשובה. זה יכול לקחת עד דקה.');ctl=new AbortController();
  const text=await write({q,age},$('live'),q,'תשובה של המערכת החכמה'+label,say,ctl,()=>me===run,()=>{$('live').hidden=false;goTo($('live'))});
- if(me===run){$('go').disabled=false;if(text){inviteLive();say('התשובה מוכנה, מתחת לשאלה.')}}};
+ if(me===run){$('go').disabled=false;if($('live').childNodes.length)inviteLive();if(text){say('התשובה מוכנה, מתחת לשאלה.')}}};
 $('lead').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim(),ph=$('ph').value.trim(),no=(i,m)=>{$('bad').textContent=m;$('bad').hidden=false;$(i).focus()};
  if(!name)return no('nm','כתבו את השם, כדי שאלון ידע למי לחזור.');if(!/^\+?[\d\s().-]+$/.test(ph)||!/^\d{9,15}$/.test(ph.replace(/\D/g,'')))return no('ph','כתבו מספר טלפון מלא, כדי שאלון יוכל לחזור אליכם.');$('bad').hidden=true;
  let t='שלום אלון, אני '+name+'. השתמשתי בכלי השאלות להורים באתר, ואשמח לקבוע שיחת היכרות.\nטלפון לחזרה: '+ph;if($('att').checked&&lastQ)t+='\n\nהשאלה שלי: '+lastQ;
