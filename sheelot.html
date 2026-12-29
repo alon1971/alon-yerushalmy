@@ -150,18 +150,20 @@ function render(box,t){let ol=null;const add=(n,s,p=box)=>mk(n,s.replace(/\*\*/g
 const SERVER="https://sheelot-horim-server.alon1971.workers.dev/answer";
 // ספירה בלבד. תוכן השאלה לא נשלח לסטטיסטיקה
 const track=n=>{try{window.gtag?.('event',n)}catch{}};
-const WHY={limit_person:'קיבלתם היום כבר כמה תשובות. אפשר לשאול שוב מחר, או לכתוב לאלון.',limit_day:'היום כבר נענו הרבה שאלות. אפשר לנסות שוב מחר, ובינתיים לקרוא את התשובות המוכנות.',limit_month:'החודש כבר נענו הרבה שאלות. אפשר לקרוא את התשובות המוכנות, או לכתוב לאלון.'};
+const WHY={limit_person:'קיבלתם היום כבר כמה תשובות. אפשר לשאול שוב מחר, ובינתיים לקרוא את התשובות המוכנות.',limit_day:'היום כבר נענו הרבה שאלות. אפשר לנסות שוב מחר, ובינתיים לקרוא את התשובות המוכנות.',limit_month:'החודש כבר נענו הרבה שאלות. בתחילת החודש הבא אפשר יהיה לשאול שוב, ובינתיים לקרוא את התשובות המוכנות.'};
+// כשאין תשובה, מציע להורה דרך לפנות לאלון
+const contact=el=>{if($('talk').hidden)return;el.append(' ');mk('a','אפשר גם לכתוב לאלון',el).href='#talk'};
 let lastQ='';
 // מבקש תשובה מהשרת ומצייר אותה תוך כדי כתיבה. alive אומר אם עוד מחכים לה
 async function write(ask,box,q,tag,say,c,alive,start){
  const paint=t=>{if(/^\s*\[/.test(t)&&!t.includes(']'))return;t.includes('[סיכון]')?show(box,q,RISK_TAG,RISK_TEXT,true):show(box,q,tag,t,false)};
- const fail=s=>{if(alive())say(s);return null};
+ const fail=s=>{if(alive())say(s,true);return null};
  if(!SERVER)return fail('כרגע אי אפשר לקבל תשובה חדשה. אפשר לקרוא את התשובות המוכנות.');
  try{track('sheelot_question');
   const res=await fetch(SERVER,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(ask),signal:c.signal});
   if(!(res.headers.get('content-type')||'').includes('event-stream')){const e=(await res.json()).error;if(!alive())return null;
    if(e==='risk'){start?.();show(box,q,RISK_TAG,RISK_TEXT,true);say('');return null}
-   return fail(WHY[e]||'לא הצלחנו לכתוב תשובה הפעם. אפשר לנסות שוב. ('+e+')')}
+   console.warn('sheelot',e);return fail(WHY[e]||'כרגע אי אפשר לקבל תשובה חדשה. אפשר לנסות שוב מאוחר יותר, ובינתיים לקרוא את התשובות המוכנות.')}
   const rd=res.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',text='',why='',first=true;
   for(;;){const{done,value}=await rd.read();if(done)break;if(!alive()){rd.cancel();return null}buf+=value;
    const lines=buf.split('\n');buf=lines.pop();let grew=false;
@@ -171,7 +173,7 @@ async function write(ask,box,q,tag,say,c,alive,start){
     else if(e.type==='error')throw new Error('stream')}
    if(grew){if(first){first=false;start?.()}paint(text)}}
   if(!alive())return null;
-  if(why==='refusal'||!text){box.replaceChildren();return fail('על השאלה הזו המערכת לא יכולה לענות. אפשר לכתוב לאלון, או לפנות לאיש מקצוע.')}
+  if(why==='refusal'||!text){box.replaceChildren();return fail('על השאלה הזו המערכת לא יכולה לענות. אפשר לפנות לאיש מקצוע.')}
   if(why!=='end_turn')return fail('התשובה נקטעה באמצע. אפשר לנסות שוב.');
   say('');return text
  }catch(e){return fail('לא הצלחנו לכתוב תשובה הפעם. אפשר לנסות שוב.')}}
@@ -185,7 +187,7 @@ let open=null;const ageName=n=>n.length>1?'גיל '+n[0]+' וגיל '+n[1]:'גי
 TOPICS.forEach((t,k)=>{const first=SAMPLES[t.s[0]],item=mk('div','',$('examples'),'item'),btn=mk('button','',mk('h3','',item)),panel=mk('div','',item,'panel');
  mk('span',t.t||first.t,btn);btn.type='button';panel.id='p'+k;panel.hidden=true;btn.setAttribute('aria-expanded',false);btn.setAttribute('aria-controls',panel.id);
  let job=0,c=null,marks=[],wait,box,end,picked=[];const kept={};
- const status=s=>{wait.textContent=s;wait.hidden=!s};
+ const status=(s,l)=>{wait.textContent=s;wait.hidden=!s;if(l)contact(wait)};
  const cancel=()=>{job++;c?.abort();c=null;if(wait)status('')};
  const put=(tag,text,risk)=>{show(box,'',tag,text,risk);end.hidden=false};
  const answer=async ns=>{lastQ=t.g+' ('+ageName(ns)+')';cancel();home();const tag='תשובה ל'+ageName(ns).replace(' וגיל',' ולגיל'),i=t.n.indexOf(t.two?ns.join():ns[0]);
@@ -202,7 +204,7 @@ TOPICS.forEach((t,k)=>{const first=SAMPLES[t.s[0]],item=mk('div','',$('examples'
   if(!first.risk){const g=mk('button','לשיחה עם אלון',end,'quiet');g.type='button';g.setAttribute('aria-expanded',false);g.onclick=()=>{const t=$('talk'),here=t.parentNode===panel;here?home():(panel.append(t),t.hidden=false,t.scrollIntoView({block:'nearest'}));g.setAttribute('aria-expanded',!here)}}};
  const close=()=>{cancel();home();panel.hidden=true;box.dataset.risk='';btn.setAttribute('aria-expanded',false);open=null;talk()};
  btn.onclick=()=>{if(!panel.hidden){close();return}open?.();panel.replaceChildren();marks=[];picked=[];build();panel.hidden=false;btn.setAttribute('aria-expanded',true);open=close;if(!t.g){lastQ=first.risk?'':first.q;put('',first.a,first.risk)};goTo(item)}});
-const say=s=>{$('status').textContent=s;$('status').hidden=false};
+const say=(s,l)=>{$('status').textContent=s;$('status').hidden=false;if(l)contact($('status'))};
 function stop(){run++;ctl?.abort();ctl=null;$('go').disabled=false;$('status').hidden=true}
 function live(q,tag,text,risk){$('live').hidden=false;show($('live'),q,tag,text,risk);goTo($('live'))}
 let age=null,asked='';const markAge=ages($('age'),'גיל',1,n=>{age=age===n?null:n;markAge(age)});
@@ -214,7 +216,7 @@ $('ask').onsubmit=async ev=>{ev.preventDefault();const q=$('q').value.trim();
  const inQ=agesIn(q);
  if(!inQ.length&&!age&&!isSelf(q)&&asked!==q){asked=q;say('באיזה גיל הילד או הילדה? בחרו גיל למעלה ולחצו שוב, והתשובה תתאים לו. לשאלה כללית, פשוט לחצו שוב.');$('status').scrollIntoView({block:'center'});return}
  lastQ=q+(age&&!inQ.length?' (גיל '+age+')':'');const label=inQ.length?', גיל '+inQ.join(' ו-'):age?', גיל '+age:'';
- $('go').disabled=true;say('כותבים תשובה. זה יכול לקחת עד דקה.');ctl=new AbortController();
+ $('live').replaceChildren();$('live').hidden=true;$('live').dataset.risk='';talk();$('go').disabled=true;say('כותבים תשובה. זה יכול לקחת עד דקה.');ctl=new AbortController();
  const text=await write({q,age},$('live'),q,'תשובה של המערכת החכמה'+label,say,ctl,()=>me===run,()=>{$('live').hidden=false;goTo($('live'))});
  if(me===run){$('go').disabled=false;if(text)say('התשובה מוכנה, מתחת לשאלה.')}};
 $('lead').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim(),ph=$('ph').value.trim(),no=(i,m)=>{$('bad').textContent=m;$('bad').hidden=false;$(i).focus()};
