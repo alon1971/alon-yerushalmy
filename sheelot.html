@@ -77,6 +77,7 @@ aside form>div{margin-bottom:12px}
 .help{margin-top:20px}.phones{list-style:none;margin:0;padding:0}.phones li{padding:10px 0;border-bottom:1px solid var(--line)}.phones li:last-child{border:0}
 .phones b{font-size:26px;display:block;line-height:1.2;color:var(--warn)}
 .know{background:var(--plum);color:#fff}.know a{color:#ffd58a}
+.more{padding-top:0}.more h2{margin-bottom:10px}.links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}.links a{display:flex;align-items:center;min-height:46px;padding:8px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-weight:700;text-decoration:none}
 [hidden]{display:none!important}
 @media(max-width:800px){.hero header{position:static;background:#f3a58f;padding-bottom:54px}.hero svg{height:250px}#main{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -110,8 +111,10 @@ aside form>div{margin-bottom:12px}
 <div><article id="live" hidden></article><h2>שאלות לדוגמה</h2><p class="small">לחצו על שאלה, בחרו גיל, והתשובה תופיע מתחתיה.</p><div id="examples"></div></div>
 <aside id="talk"><h2>רוצים להמשיך לברר?</h2>
 <p>תשובה כתובה לא מכירה את הילד שלכם ואת מה שכבר ניסיתם. בשיחת היכרות עם אלון, כרבע שעה בטלפון וללא תשלום, אפשר להתחיל להבין מה נכון אצלכם.</p>
-<form id="lead">
+<form id="lead" novalidate>
 <div><label for="nm">שם</label><input type="text" id="nm" autocomplete="name" required></div>
+<div><label for="ph">טלפון לחזרה</label><input type="tel" id="ph" autocomplete="tel" dir="ltr" style="text-align:right" required></div>
+<p id="bad" class="note" role="alert" hidden></p>
 <div><label class="check" for="att"><input type="checkbox" id="att"><span>לצרף את השאלה שלי, כדי שאלון יקרא אותה לפני השיחה. לא חובה.</span></label></div>
 <button>לשלוח לאלון בוואטסאפ</button>
 <p class="small">הלחיצה פותחת וואטסאפ עם ההודעה מוכנה, ונשאר רק ללחוץ "שליחה". אלון יחזור אליכם לתיאום שיחה.</p></form>
@@ -124,6 +127,7 @@ aside form>div{margin-bottom:12px}
 <li><b>1201</b>ער״ן, עזרה ראשונה נפשית, בכל שעה</li>
 <li><b>118</b>מוקד משרד הרווחה, גם כשיש חשש לפגיעה בילד</li></ul></div></template>
 </div>
+<section class="more"><div class="wrap"><h2>עוד רעיונות לבית</h2><p>פעם בשבוע אלון שולח במייל מאמר אחד על הורות, עם כמה עצות מעשיות. אפשר לעקוב גם ברשתות.</p><p class="links"><a href="newsletter.html">ניוזלטר שבועי</a><a href="https://www.facebook.com/share/1Guitx8bJc/" target="_blank" rel="noopener">פייסבוק</a><a href="https://www.instagram.com/alon.parenting.guidance/" target="_blank" rel="noopener">אינסטגרם</a></p></div></section>
 <section class="know"><div class="wrap"><h2>על מה התשובות נשענות</h2><p style="margin-top:14px;max-width:70ch">על המאמרים והידע של אלון ירושלמי, ועל הגישות שהוא עובד איתן: בשביל ההורות, רודולף שטיינר ואלפרד אדלר. כל תשובה מתחילה בגיל הילד, ובשאלה מה הוא צריך עכשיו מהמבוגר שלידו.</p>
 <p style="max-width:70ch">הרעיונות מוסברים במילים שלנו ואינם ציטוטים. הכלי נותן מידע כללי, ואינו תחליף לאבחון, לטיפול או לייעוץ רפואי. <a href="./">לאתר של אלון ירושלמי</a></p>
 <p id="privacy" style="max-width:70ch"><b>מה קורה עם השאלה.</b> השאלה נשלחת לשירות בינה מלאכותית של חברת Anthropic כדי לכתוב את התשובה, ונשמרת אצלה בדרך כלל עד 30 יום. באתר הזה נוסח השאלה לא נשמר, ואלון לא רואה אותה, אלא אם בחרתם לצרף אותה להודעה אליו. כשאותה שאלה נשאלת שוב באותן מילים, התשובה שלה נשמרת כדי להציג אותה מיד בפעם הבאה. כדי למנוע עומס נספרות הפניות מכל כתובת אינטרנט במשך יום אחד, והאתר משתמש ב-Google Analytics לספירת ביקורים, בלי תוכן השאלות.</p></div></section>
@@ -215,8 +219,9 @@ $('ask').onsubmit=async ev=>{ev.preventDefault();const q=$('q').value.trim();
  $('go').disabled=true;say('כותבים תשובה. זה יכול לקחת עד דקה.');ctl=new AbortController();
  const text=await write({q,age},$('live'),q,'תשובה של המערכת החכמה'+label,say,ctl,()=>me===run,()=>{$('live').hidden=false;goTo($('live'))});
  if(me===run){$('go').disabled=false;if(text)say('התשובה מוכנה, מתחת לשאלה.')}};
-$('lead').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim();if(!name){$('nm').focus();return}
- let t='שלום אלון, אני '+name+'. השתמשתי בכלי השאלות להורים באתר, ואשמח לקבוע שיחת היכרות.';if($('att').checked&&lastQ)t+='\n\nהשאלה שלי: '+lastQ;
+$('lead').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim(),ph=$('ph').value.trim(),no=(i,m)=>{$('bad').textContent=m;$('bad').hidden=false;$(i).focus()};
+ if(!name)return no('nm','כתבו את השם, כדי שאלון ידע למי לחזור.');if(!/^\+?[\d\s().-]+$/.test(ph)||!/^\d{9,15}$/.test(ph.replace(/\D/g,'')))return no('ph','כתבו מספר טלפון מלא, כדי שאלון יוכל לחזור אליכם.');$('bad').hidden=true;
+ let t='שלום אלון, אני '+name+'. השתמשתי בכלי השאלות להורים באתר, ואשמח לקבוע שיחת היכרות.\nטלפון לחזרה: '+ph;if($('att').checked&&lastQ)t+='\n\nהשאלה שלי: '+lastQ;
  window.open('https://wa.me/972544548078?text='+encodeURIComponent(t),'_blank');$('sent').hidden=false;track('sheelot_contact')};
 }
 </script>
