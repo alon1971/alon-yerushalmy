@@ -145,7 +145,7 @@ function render(box,t){let ol=null;const add=(n,s,p=box)=>mk(n,s.replace(/\*\*/g
   else if(m=l.match(/^>\s*(.+)/)){const e=add('div','"'+m[1].replace(/^["״]|["״]$/g,'')+'"',ol?.lastChild||box);e.className='say'}
   else{ol=null;add('p',l)}}}
 // הכתובת של השרת הקטן. ריק: רק התשובות המוכנות עובדות
-const SERVER='';
+const SERVER="https://sheelot-horim-server.alon1971.workers.dev/answer";
 // ספירה בלבד. תוכן השאלה לא נשלח לסטטיסטיקה
 const track=n=>{try{window.gtag?.('event',n)}catch{}};
 const WHY={limit_person:'קיבלתם היום כבר כמה תשובות. אפשר לשאול שוב מחר, או לכתוב לאלון.',limit_day:'היום כבר נענו הרבה שאלות. אפשר לנסות שוב מחר, ובינתיים לקרוא את התשובות המוכנות.',limit_month:'החודש כבר נענו הרבה שאלות. אפשר לקרוא את התשובות המוכנות, או לכתוב לאלון.'};
