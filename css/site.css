@@ -49,7 +49,7 @@ nav.main a[aria-current=page]{color:var(--ink)}
 nav.main a[aria-current=page]:after{content:"";position:absolute;inset-inline:10px;bottom:2px;height:2px;background:var(--clay);border-radius:2px}
 nav.main a.cta{margin-inline-start:10px}
 .menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
-@media(max-width:960px){
+@media(max-width:990px){
   .menu{display:inline-flex;align-items:center;gap:8px}
   nav.main{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,20px) 18px;box-shadow:0 16px 24px -16px rgba(0,0,0,.2)}
   nav.main.open{display:flex}
