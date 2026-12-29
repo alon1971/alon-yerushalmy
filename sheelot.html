@@ -59,7 +59,7 @@ button:disabled{opacity:.6;cursor:default}
 .ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:8px}.ages button{padding:4px 0}
 .ages button,.quiet{background:var(--field);color:var(--ink);border:1px solid var(--line)}.ages button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--gold)}
 .panel #talk{margin-top:16px}
-.end{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.invite{flex-basis:100%;margin:22px 0 0;font-weight:600}.end .invite{margin:0}.here{display:inline;background:none;border:0;padding:6px 2px;color:var(--plum);font:inherit;text-decoration:underline;text-underline-offset:3px}[data-risk="1"]~.end .invite{display:none}.end{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 section{padding-block:clamp(28px,4vw,52px)}
 #main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}#live{margin-bottom:34px;scroll-margin-top:12px}#talk{scroll-margin-top:12px}
 blockquote{margin:0 0 18px;font-size:20px;line-height:1.5;font-weight:600}
@@ -201,12 +201,15 @@ TOPICS.forEach((t,k)=>{const first=SAMPLES[t.s[0]],item=mk('div','',$('examples'
    else{mk('p','בחרו את גיל הילד או הילדה',pick);row('גיל',0)}}
   wait=mk('p','',panel,'note');wait.setAttribute('role','status');wait.hidden=true;box=mk('div','',panel);
   end=mk('div','',panel,'end');end.hidden=true;const x=mk('button','סגירת התשובה',end);x.type='button';x.onclick=()=>{close();btn.focus({preventScroll:true});goTo(item)};
-  if(!first.risk){const g=mk('button','לשיחה עם אלון',end,'quiet');g.type='button';g.setAttribute('aria-expanded',false);g.onclick=()=>{const t=$('talk'),here=t.parentNode===panel;here?home():(panel.append(t),t.hidden=false,t.scrollIntoView({block:'nearest'}));g.setAttribute('aria-expanded',!here)}}};
+  if(!first.risk){const g=invite(end,()=>{const t=$('talk'),here=t.parentNode===panel;here?home():(panel.append(t),t.hidden=false,t.scrollIntoView({block:'nearest'}));g.setAttribute('aria-expanded',!here)});g.setAttribute('aria-expanded',false);end.prepend(g.parentNode)}};
  const close=()=>{cancel();home();panel.hidden=true;box.dataset.risk='';btn.setAttribute('aria-expanded',false);open=null;talk()};
  btn.onclick=()=>{if(!panel.hidden){close();return}open?.();panel.replaceChildren();marks=[];picked=[];build();panel.hidden=false;btn.setAttribute('aria-expanded',true);open=close;if(!t.g){lastQ=first.risk?'':first.q;put('',first.a,first.risk)};goTo(item)}});
+const invite=(parent,go)=>{const b=mk('button','לחצו כאן',mk('p','תוכלו לפנות ישירות לאלון לקבלת ייעוץ והכוונה. ',parent,'invite'),'here');b.type='button';b.onclick=go;return b};
+// מתחת לתשובה לשאלה שנכתבה: מעביר לטופס, עם השאלה הזו
+const inviteLive=()=>{if($('live').dataset.risk)return;const q=lastQ;invite($('live'),()=>{open?.();home();lastQ=q;goTo($('talk'));$('nm').focus({preventScroll:true})})};
 const say=(s,l)=>{$('status').textContent=s;$('status').hidden=false;if(l)contact($('status'))};
 function stop(){run++;ctl?.abort();ctl=null;$('go').disabled=false;$('status').hidden=true}
-function live(q,tag,text,risk){$('live').hidden=false;show($('live'),q,tag,text,risk);goTo($('live'))}
+function live(q,tag,text,risk){$('live').hidden=false;show($('live'),q,tag,text,risk);inviteLive();goTo($('live'))}
 let age=null,asked='';const markAge=ages($('age'),'גיל',1,n=>{age=age===n?null:n;markAge(age)});
 $('ask').onsubmit=async ev=>{ev.preventDefault();const q=$('q').value.trim();
  if(q.length<8){say('כתבו משפט או שניים על מה שקורה, כדי שיהיה על מה לענות.');$('q').focus();return}
@@ -218,7 +221,7 @@ $('ask').onsubmit=async ev=>{ev.preventDefault();const q=$('q').value.trim();
  lastQ=q+(age&&!inQ.length?' (גיל '+age+')':'');const label=inQ.length?', גיל '+inQ.join(' ו-'):age?', גיל '+age:'';
  $('live').replaceChildren();$('live').hidden=true;$('live').dataset.risk='';talk();$('go').disabled=true;say('כותבים תשובה. זה יכול לקחת עד דקה.');ctl=new AbortController();
  const text=await write({q,age},$('live'),q,'תשובה של המערכת החכמה'+label,say,ctl,()=>me===run,()=>{$('live').hidden=false;goTo($('live'))});
- if(me===run){$('go').disabled=false;if(text)say('התשובה מוכנה, מתחת לשאלה.')}};
+ if(me===run){$('go').disabled=false;if(text){inviteLive();say('התשובה מוכנה, מתחת לשאלה.')}}};
 $('lead').onsubmit=e=>{e.preventDefault();const name=$('nm').value.trim(),ph=$('ph').value.trim(),no=(i,m)=>{$('bad').textContent=m;$('bad').hidden=false;$(i).focus()};
  if(!name)return no('nm','כתבו את השם, כדי שאלון ידע למי לחזור.');if(!/^\+?[\d\s().-]+$/.test(ph)||!/^\d{9,15}$/.test(ph.replace(/\D/g,'')))return no('ph','כתבו מספר טלפון מלא, כדי שאלון יוכל לחזור אליכם.');$('bad').hidden=true;
  let t='שלום אלון, אני '+name+'. השתמשתי בכלי השאלות להורים באתר, ואשמח לקבוע שיחת היכרות.\nטלפון לחזרה: '+ph;if($('att').checked&&lastQ)t+='\n\nהשאלה שלי: '+lastQ;
