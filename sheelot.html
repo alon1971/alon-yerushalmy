@@ -159,7 +159,7 @@ async function write(ask,box,q,tag,say,c,alive,start){
   const res=await fetch(SERVER,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(ask),signal:c.signal});
   if(!(res.headers.get('content-type')||'').includes('event-stream')){const e=(await res.json()).error;if(!alive())return null;
    if(e==='risk'){start?.();show(box,q,RISK_TAG,RISK_TEXT,true);say('');return null}
-   return fail(WHY[e]||'לא הצלחנו לכתוב תשובה הפעם. אפשר לנסות שוב.')}
+   return fail(WHY[e]||'לא הצלחנו לכתוב תשובה הפעם. אפשר לנסות שוב. ('+e+')')}
   const rd=res.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',text='',why='',first=true;
   for(;;){const{done,value}=await rd.read();if(done)break;if(!alive()){rd.cancel();return null}buf+=value;
    const lines=buf.split('\n');buf=lines.pop();let grew=false;
