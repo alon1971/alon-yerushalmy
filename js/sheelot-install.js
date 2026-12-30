@@ -16,13 +16,19 @@ const steps=ios?[...(inapp?['פותחים את הדף ב-Safari.']:[]),'לוחצ
  :['פותחים את הדף בטלפון ולוחצים שם על אותו כפתור.','במחשב, ב-Chrome או ב-Edge: לוחצים על סמל ההתקנה בקצה שורת הכתובת.'];
 let ev=null,got=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;got?.()});
-addEventListener('appinstalled',()=>{set();btn.hidden=true;if(how.open)how.close()});
+const list=a=>$('howl').replaceChildren(...a.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+// בחלק מהטלפונים (למשל סמסונג) הסמל נכנס רק לרשימת האפליקציות, ולכן אומרים איפה למצוא אותו
+addEventListener('appinstalled',()=>{set();btn.hidden=true;if(!android){if(how.open)how.close();return}
+ $('howt').textContent='הכלי בדרך לטלפון';
+ $('howp').textContent='ההתקנה יכולה לקחת עד דקה. אם הסמל לא מופיע במסך הבית, הוא נמצא ברשימת האפליקציות:';
+ list(['במסך הבית מחליקים למעלה ומחפשים "שאלו וקבלו".','לוחצים לחיצה ארוכה על הסמל ובוחרים "הוספה למסך הבית", או גוררים אותו לשם.']);
+ $('howl').hidden=false;$('howo').hidden=true;$('howx').textContent='הבנתי';if(!how.open)how.showModal()});
 const show=()=>{
  const open=$('howo');open.hidden=!(android&&inapp);
  if(!open.hidden)open.href='intent://'+here+'?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://'+here)+';end';
  $('howp').textContent=open.hidden?'כך הכלי ייפתח בלחיצה אחת, כמו אפליקציה.':'את הסמל מוסיפים דרך Chrome. לחצו על הכפתור, והדף ייפתח שם.';
  $('howl').hidden=!steps.length;
- $('howl').replaceChildren(...steps.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ list(steps);
  if(!how.open)how.showModal()};
 btn.onclick=async()=>{
  // לפעמים לוחצים רגע לפני שהדפדפן מוכן להתקנה
