@@ -12,7 +12,7 @@ const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&naviga
 const inapp=alone||/FBAN|FBAV|FB_IAB|Instagram|GSA\/|; wv\)/i.test(ua),here=location.host+location.pathname;
 const add='בוחרים "הוספה למסך הבית" ומאשרים.';
 const steps=ios?[...(inapp?['פותחים את הדף ב-Safari.']:[]),'לוחצים על כפתור השיתוף: ריבוע עם חץ למעלה. אם הוא לא מופיע, לוחצים קודם על שלוש הנקודות.',add]
- :android?(inapp?[]:[/SamsungBrowser/i.test(ua)?'לוחצים על שלושת הקווים בתחתית המסך.':'לוחצים על שלוש הנקודות בראש המסך.',add])
+ :android?(inapp?[]:[/SamsungBrowser/i.test(ua)?'לוחצים על שלושת הקווים בתחתית המסך.':'לוחצים על שלוש הנקודות בראש המסך.',/[?&]install=1\b/.test(location.search)?'בוחרים "הוספה למסך הבית". אם מוצעת בחירה, בוחרים "יצירת קיצור דרך", ומאשרים.':add])
  :['פותחים את הדף בטלפון ולוחצים שם על אותו כפתור.','במחשב, ב-Chrome או ב-Edge: לוחצים על סמל ההתקנה בקצה שורת הכתובת.'];
 let ev=null,got=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;got?.()});
