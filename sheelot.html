@@ -155,6 +155,7 @@ function render(box,t){let ol=null;const add=(n,s,p=box)=>mk(n,s.replace(/\*\*/g
 // הכתובת של השרת הקטן. ריק: רק התשובות המוכנות עובדות
 const SERVER="https://sheelot-horim-server.alon1971.workers.dev/answer";
 // ספירה בלבד. תוכן השאלה לא נשלח לסטטיסטיקה
+// open: נפתחה שאלה מוכנה, ready: הוצגה תשובה מוכנה, question: נשלחה שאלה לשרת, answer: תשובה הגיעה במלואה, contact: פנייה לאלון
 const track=n=>{try{window.gtag?.('event',n)}catch{}};
 const WHY={limit_person:'קיבלתם היום כבר כמה תשובות. אפשר לשאול שוב מחר, ובינתיים לקרוא את התשובות המוכנות.',limit_day:'היום כבר נענו הרבה שאלות. אפשר לנסות שוב מחר, ובינתיים לקרוא את התשובות המוכנות.',limit_month:'החודש כבר נענו הרבה שאלות. בתחילת החודש הבא אפשר יהיה לשאול שוב, ובינתיים לקרוא את התשובות המוכנות.'};
 // כשאין תשובה, מציע להורה דרך לפנות לאלון
@@ -181,7 +182,7 @@ async function write(ask,box,q,tag,say,c,alive,start){
   if(!alive())return null;
   if(why==='refusal'||!text){box.replaceChildren();return fail('על השאלה הזו המערכת לא יכולה לענות. אפשר לפנות לאיש מקצוע.')}
   if(why!=='end_turn')return fail('התשובה נקטעה באמצע. אפשר לנסות שוב.');
-  say('');return text
+  say('');if(!text.includes('[סיכון]'))track('sheelot_answer');return text
  }catch(e){return fail('לא הצלחנו לכתוב תשובה הפעם. אפשר לנסות שוב.')}}
 // שאלות לדוגמה: נפתחות במקום, אחת בכל פעם
 const press=(bs,i)=>bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
@@ -197,7 +198,7 @@ TOPICS.forEach((t,k)=>{const first=SAMPLES[t.s[0]],item=mk('div','',$('examples'
  const cancel=()=>{job++;c?.abort();c=null;if(wait)status('')};
  const put=(tag,text,risk)=>{show(box,'',tag,text,risk);end.hidden=false};
  const answer=async ns=>{lastQ=t.g+' ('+ageName(ns)+')';cancel();home();const tag='תשובה ל'+ageName(ns).replace(' וגיל',' ולגיל'),i=t.n.indexOf(t.two?ns.join():ns[0]);
-  if(i>=0){put(tag,SAMPLES[t.s[i]].a,false);return}
+  if(i>=0){put(tag,SAMPLES[t.s[i]].a,false);track('sheelot_ready');return}
   if(kept[ns]){put(tag,kept[ns],false);return}
   const me=job;c=new AbortController();box.replaceChildren();box.dataset.risk='';end.hidden=true;talk();status('כותבים '+tag+'. זה יכול לקחת עד דקה.');
   const text=await write({topic:k,ages:ns},box,'',tag,status,c,()=>me===job);if(me===job&&box.childNodes.length)end.hidden=false;if(text&&!text.includes('[סיכון]'))kept[ns]=text};
@@ -209,7 +210,7 @@ TOPICS.forEach((t,k)=>{const first=SAMPLES[t.s[0]],item=mk('div','',$('examples'
   end=mk('div','',panel,'end');end.hidden=true;const x=mk('button','סגירת התשובה',end);x.type='button';x.onclick=()=>{close();btn.focus({preventScroll:true});goTo(item)};
   if(!first.risk){const g=invite(end,()=>{const t=$('talk'),here=t.parentNode===panel;here?home():(panel.append(t),t.hidden=false,t.scrollIntoView({block:'nearest'}));g.setAttribute('aria-expanded',!here)});g.setAttribute('aria-expanded',false);end.prepend(g.parentNode)}};
  const close=()=>{cancel();home();panel.hidden=true;box.dataset.risk='';btn.setAttribute('aria-expanded',false);open=null;talk()};
- btn.onclick=()=>{if(!panel.hidden){close();return}open?.();panel.replaceChildren();marks=[];picked=[];build();panel.hidden=false;btn.setAttribute('aria-expanded',true);open=close;if(!t.g){lastQ=first.risk?'':first.q;put('',first.a,first.risk)};goTo(item)}});
+ btn.onclick=()=>{if(!panel.hidden){close();return}open?.();panel.replaceChildren();marks=[];picked=[];build();panel.hidden=false;btn.setAttribute('aria-expanded',true);open=close;track('sheelot_open');if(!t.g){lastQ=first.risk?'':first.q;put('',first.a,first.risk);if(!first.risk)track('sheelot_ready')};goTo(item)}});
 const invite=(parent,go)=>{const b=mk('button','לחצו כאן',mk('p','תוכלו לפנות ישירות לאלון לקבלת ייעוץ והכוונה. ',parent,'invite'),'here');b.type='button';b.onclick=go;return b};
 // מתחת לתשובה לשאלה שנכתבה: מעביר לטופס, עם השאלה הזו
 const inviteLive=()=>{if($('live').dataset.risk)return;const q=lastQ;invite($('live'),()=>{open?.();home();lastQ=q;goTo($('talk'));$('nm').focus({preventScroll:true})});
