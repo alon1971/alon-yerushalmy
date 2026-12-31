@@ -59,16 +59,16 @@ a:focus-visible{outline:3px solid #b88a3e;outline-offset:2px}
 <p class="intro">מלווה הורים בתהליכי צמיחה<br>קריית טבעון ובזום</p></div>
 </div>
 <ul class="links">
-<li><a href="sheelot.html"><b>לחצו לשאלות ותשובות להורים</b><span>כלי חינמי: שואלים ומקבלים תשובה</span></a></li>
-<li><a href="newsletter.html"><b>לחצו להרשמה לניוזלטר השבועי</b><span>מאמר אחד בכל יום חמישי, ועצות לבית</span></a></li>
-<li><a href="./#articles"><b>לחצו למאמרים שלי</b><span>רעיונות על הורות וחינוך, לקריאה באתר</span></a></li>
-<li><a href="הדרכת-הורים-בגישת-ולדורף"><b>לחצו לליווי הורים בגישת ולדורף</b><span>מה זה אומר ואיך זה נראה בבית</span></a></li>
-<li><a href="./"><b>לחצו לאתר שלי</b><span>מי אני, איך אני עובד ומחירים</span></a></li>
-<li><a class="wa" href="https://wa.me/972544548078"><b>לחצו לתיאום שיחת היכרות</b><span>נפתחת הודעה אליי בוואטסאפ</span></a></li>
+<li><a data-ev="links_sheelot" href="sheelot.html"><b>לחצו לשאלות ותשובות להורים</b><span>כלי חינמי: שואלים ומקבלים תשובה</span></a></li>
+<li><a data-ev="links_newsletter" href="newsletter.html"><b>לחצו להרשמה לניוזלטר השבועי</b><span>מאמר אחד בכל יום חמישי, ועצות לבית</span></a></li>
+<li><a data-ev="links_articles" href="./#articles"><b>לחצו למאמרים שלי</b><span>רעיונות על הורות וחינוך, לקריאה באתר</span></a></li>
+<li><a data-ev="links_waldorf" href="הדרכת-הורים-בגישת-ולדורף"><b>לחצו לליווי הורים בגישת ולדורף</b><span>מה זה אומר ואיך זה נראה בבית</span></a></li>
+<li><a data-ev="links_site" href="./"><b>לחצו לאתר שלי</b><span>מי אני, איך אני עובד ומחירים</span></a></li>
+<li><a class="wa" data-ev="links_whatsapp" href="https://wa.me/972544548078"><b>לחצו לתיאום שיחת היכרות</b><span>נפתחת הודעה אליי בוואטסאפ</span></a></li>
 </ul>
 <ul class="social">
-<li><a href="https://www.instagram.com/alon.parenting.guidance/">אינסטגרם</a></li>
-<li><a href="https://www.facebook.com/profile.php?id=61595094046591">הדף בפייסבוק</a></li>
+<li><a data-ev="links_instagram" href="https://www.instagram.com/alon.parenting.guidance/">אינסטגרם</a></li>
+<li><a data-ev="links_facebook" href="https://www.facebook.com/profile.php?id=61595094046591">הדף בפייסבוק</a></li>
 </ul>
 </main>
 <script>
@@ -80,6 +80,11 @@ a:focus-visible{outline:3px solid #b88a3e;outline-offset:2px}
   addEventListener('load',fit);
   addEventListener('resize',function(){if(r.clientWidth!==w||r.clientHeight!==h){w=r.clientWidth;h=r.clientHeight;fit();}});
 })();
+/* Count which button was tapped, as an event in Google Analytics (page views of /links are counted on their own) */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-ev]');
+  try{if(a&&window.gtag)gtag('event',a.dataset.ev);}catch(_){}
+});
 </script>
 </body>
 </html>
