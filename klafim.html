@@ -66,7 +66,7 @@ footer{margin-top:26px;color:#57524a}
 #card .bk b{color:#2f5a47!important}
 #card .bk span{color:#2f5a47}
 button{background:#3f6b57}
-#done{margin-top:12px;padding:14px;border:2px solid #c9a04a;border-radius:16px;background:#fffbf3;text-align:center}#done[hidden],#open2[hidden]{display:none}#done b{font-size:21px}#ask[hidden]{display:none}.save{margin-top:12px;text-align:center}
+#done{margin-top:12px;padding:14px;border:2px solid #c9a04a;border-radius:16px;background:#fffbf3;text-align:center}#done[hidden],#open2[hidden]{display:none}#done b{font-size:21px}#ask[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -77,7 +77,7 @@ button{background:#3f6b57}
 <button id="next" type="button">לחצו לקלף</button>
 <div id="done" hidden><b>כל הכבוד, סיימתם את ערכה 1!</b><p>אתם כבר ממש יודעים לשתף ולספר. עכשיו אפשר לעבור לערכה למתקדמים.</p><div id="ask"><p>הירשמו לניוזלטר והיא תיפתח לכם מיד. כבר רשומים? הכניסו את המייל שאיתו נרשמתם, והיא תיפתח לכם מיד.</p><div class="ml-embedded" data-form="PyCmMa"></div></div><a class="btn" id="open2" data-ev="klafim_open2" href="klafim2" hidden>לחצו לערכה למתקדמים</a></div>
 <a class="btn" data-ev="klafim_print" href="files/klaf-ehad-baerev.pdf">לחצו לגרסה להדפסה ולגזירה</a>
-<p class="save">כדי לחזור לשחק: <a data-ev="klafim_save" href="https://wa.me/?text=%D7%A7%D7%9C%D7%A3%20%D7%90%D7%97%D7%93%20%D7%91%D7%A2%D7%A8%D7%91%3A%20https%3A%2F%2Falon-yerushalmy.co.il%2Fklafim">לחצו לשליחת הקישור לעצמכם בוואטסאפ</a></p>
+<a class="btn" id="save" data-ev="klafim_save" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%A7%D7%9C%D7%A3%20%D7%90%D7%97%D7%93%20%D7%91%D7%A2%D7%A8%D7%91%3A%20https%3A%2F%2Falon-yerushalmy.co.il%2Fklafim">💾 שמרו את המשחק: שלחו לעצמכם את הקישור בוואטסאפ</a>
 <h2>איך משחקים</h2>
 <ol>
 <li>בוחרים קלף אחד בארוחת הערב.</li>
@@ -107,7 +107,7 @@ button{background:#3f6b57}
      newsletter signup (?from=news, remembered on the device) gets the link without the form */
   var news=false;
   try{if(/[?&]from=news/.test(location.search))localStorage.setItem('ay_klafim_news','1');news=localStorage.getItem('ay_klafim_news')==='1';}catch(_){news=/[?&]from=news/.test(location.search);}
-  if(news){$('ask').hidden=true;$('open2').hidden=false;}
+  if(news){$('ask').hidden=true;$('open2').hidden=false;$('save').href+='%3Ffrom%3Dnews';}
   function done(){if(seen.length>=C.length)$('done').hidden=false;}
   done();
   $('card').onclick=$('next').onclick=function(){
@@ -132,7 +132,7 @@ document.addEventListener('click',function(e){
 </script>
 <script>
 (function(){var box=document.getElementById('done'),link=document.getElementById('open2');
-  new MutationObserver(function(){var s=box.querySelector('.ml-form-successBody');if(s&&s.offsetParent!==null&&link.hidden){link.hidden=false;try{localStorage.setItem('ay_klafim_news','1');}catch(_){}}}).observe(box,{subtree:true,childList:true,attributes:true});})();
+  new MutationObserver(function(){var s=box.querySelector('.ml-form-successBody');if(s&&s.offsetParent!==null&&link.hidden){link.hidden=false;try{localStorage.setItem('ay_klafim_news','1');}catch(_){}var v=document.getElementById('save');if(v.href.indexOf('from%3Dnews')<0)v.href+='%3Ffrom%3Dnews';}}).observe(box,{subtree:true,childList:true,attributes:true});})();
 </script>
 <!-- MailerLite Universal -->
 <script>
